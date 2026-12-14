@@ -4,6 +4,21 @@
 <div class="rincian">
     <div class="panel kaca">
         <h2 style="font-size:1.05rem">Turnstile &amp; Telegram</h2>
+        <p>
+            Turnstile:
+            @if ($turnstileTerkonfigurasi)
+                <span class="lencana selesai">Terisi — form publik aktif</span>
+            @else
+                <span class="lencana tolak">Belum lengkap — form publik menolak kiriman</span>
+            @endif
+            <br>
+            Telegram:
+            @if ($telegramTerkonfigurasi)
+                <span class="lencana selesai">Terisi — notifikasi aktif</span>
+            @else
+                <span class="lencana proses">Belum lengkap — notifikasi tidak terkirim</span>
+            @endif
+        </p>
         <form method="post" action="{{ route('admin.pengaturan.simpan') }}">
             @csrf @method('PUT')
             <label for="turnstile_site_key">Turnstile Site Key</label>

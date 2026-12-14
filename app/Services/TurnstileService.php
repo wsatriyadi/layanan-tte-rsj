@@ -10,12 +10,13 @@ class TurnstileService
 {
     public function siteKey(): ?string
     {
-        return Pengaturan::ambil('turnstile_site_key', config('tte.turnstile_site_key'));
+        // Hanya dari menu Pengaturan (database), tidak dari .env.
+        return Pengaturan::ambil('turnstile_site_key');
     }
 
     public function secretKey(): ?string
     {
-        return Pengaturan::ambil('turnstile_secret_key', config('tte.turnstile_secret_key'));
+        return Pengaturan::ambil('turnstile_secret_key');
     }
 
     public function terkonfigurasi(): bool

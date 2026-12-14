@@ -111,7 +111,7 @@ class AlurTteTest extends TestCase
     public function test_tanpa_turnstile_kiriman_ditolak(): void
     {
         config(['tte.dev_bypass_turnstile' => false]);
-        config(['tte.turnstile_site_key' => null, 'tte.turnstile_secret_key' => null]);
+        // Pengaturan database kosong: Turnstile belum diisi admin.
 
         $this->post('/usul/penerbitan', $this->dataUsulan())
             ->assertSessionHasErrors('turnstile');

@@ -11,12 +11,13 @@ class TelegramService
 {
     public function token(): ?string
     {
-        return Pengaturan::ambil('telegram_bot_token', config('tte.telegram_bot_token'));
+        // Hanya dari menu Pengaturan (database), tidak dari .env.
+        return Pengaturan::ambil('telegram_bot_token');
     }
 
     public function chatId(): ?string
     {
-        return Pengaturan::ambil('telegram_chat_id', config('tte.telegram_chat_id'));
+        return Pengaturan::ambil('telegram_chat_id');
     }
 
     public function terkonfigurasi(): bool

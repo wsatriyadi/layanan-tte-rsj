@@ -36,6 +36,65 @@ Domain rencana: **tte.sambanglihum.com** (pemasangan DNS/HTTPS oleh IT).
   membersihkan data contoh/mock sebelum go-live; dilindungi frasa
   konfirmasi + kata sandi admin. Lihat "Reset Data Contoh Sebelum Produksi".
 
+## Tangkapan Layar
+
+Semua tangkapan layar memakai data contoh fiktif.
+
+### Beranda publik
+
+Tiga layanan TTE untuk pegawai RSJ Sambang Lihum, tanpa login.
+
+![Beranda publik](docs/screenshots/beranda.png)
+
+![Beranda publik di ponsel](docs/screenshots/beranda-mobile.png)
+
+### Form usulan
+
+Form penerbitan TTE: identitas, pangkat/golongan, unggah KTP dan SK
+jabatan, opsi dijalankan bawahan, dilindungi Turnstile.
+
+![Form usulan penerbitan TTE](docs/screenshots/form-usulan.png)
+
+### Dashboard admin
+
+Statistik kiriman per jenis dan per status, serta kiriman terbaru.
+
+![Dashboard admin](docs/screenshots/dashboard-admin.png)
+
+### Daftar pengajuan
+
+Pencarian, saringan jenis/status/tanggal, NIK tersamar, ekspor Excel.
+
+![Daftar pengajuan](docs/screenshots/daftar-pengajuan.png)
+
+### Detail pengajuan
+
+Data pemohon, lampiran privat, ubah status, riwayat, dan tombol
+WhatsApp template.
+
+![Detail pengajuan](docs/screenshots/detail-pengajuan.png)
+
+### Buat surat
+
+Pilih pemohon berstatus Siap Diteruskan untuk surat kolektif atau
+per pemohon (penerbitan dan perpanjangan terpisah).
+
+![Buat surat](docs/screenshots/buat-surat.png)
+
+### Pratinjau surat
+
+Surat resmi ke Diskominfo dengan placeholder SRIKANDI; unduh DOCX/PDF.
+
+![Pratinjau surat](docs/screenshots/pratinjau-surat.png)
+
+### Pengaturan
+
+Kunci Turnstile dan token/chat ID Telegram dikelola di sini (bukan
+`.env`), lengkap status terisi/belum, ganti kata sandi, dan zona
+bahaya reset data contoh.
+
+![Menu Pengaturan](docs/screenshots/pengaturan.png)
+
 ## Kebutuhan Server
 
 - PHP **8.3+** dengan ekstensi: `pdo_mysql`, `mbstring`, `xml`, `zip`,
@@ -56,7 +115,8 @@ composer install --no-dev --optimize-autoloader
 # surat) dari assets-src/*.b64. Bila perlu manual: php artisan tte:pasang-aset
 
 cp .env.example .env
-# Edit .env: APP_URL, DB_*, dan (opsional) TURNSTILE_*, TELEGRAM_*
+# Edit .env: APP_URL dan DB_* saja. Kunci Turnstile dan Telegram
+# TIDAK diisi di .env — keduanya lewat menu Pengaturan dashboard.
 php artisan key:generate
 
 # Buat database + user di MySQL, contoh:
@@ -82,9 +142,13 @@ Batas unggahan PHP (`php.ini`): `upload_max_filesize=8M`,
 
 Setelah aplikasi bisa dibuka, buat akun admin pertama di
 **`https://tte.sambanglihum.com/setup`** (halaman ini terkunci permanen
-setelah admin pertama dibuat), lalu isi kunci Turnstile dan Telegram di
-menu **Pengaturan** dashboard. Form publik menolak kiriman selama
-Turnstile belum dikonfigurasi.
+setelah admin pertama dibuat), lalu login dan isi kunci Turnstile
+(site key + secret key) serta token bot + chat ID Telegram di menu
+**Pengaturan** dashboard — di sanalah satu-satunya tempat keduanya
+diatur, bukan di `.env`. Form publik menolak kiriman selama Turnstile
+belum diisi di Pengaturan, dan notifikasi Telegram hanya berjalan
+setelah token + chat ID terisi di sana (uji dengan tombol
+"Kirim Pesan Tes Telegram").
 
 Cron scheduler (retensi harian) — tambahkan ke crontab user web server:
 
@@ -107,6 +171,10 @@ Aset biner (logo, favicon, template surat) terpasang otomatis saat
 build image (`composer install` di Dockerfile menjalankan
 `php artisan tte:pasang-aset`), tidak ada langkah manual tambahan.
 
+Setelah container jalan, buat akun admin pertama di `/setup`, lalu isi
+kunci Turnstile dan token/chat ID Telegram lewat menu **Pengaturan**
+dashboard (bukan lewat `.env`).
+
 Aplikasi berjalan di `http://localhost:8080` (ubah pemetaan port di
 `docker-compose.yml` bila perlu), MySQL tidak dibuka ke luar, data
 database dan lampiran tersimpan di volume `tte-db` dan `tte-storage`.
@@ -120,14 +188,16 @@ otomatis saat container `app` start.
 | `APP_URL` | URL publik, mis. `https://tte.sambanglihum.com` |
 | `APP_KEY` | Kunci enkripsi Laravel (`php artisan key:generate`) |
 | `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | Koneksi MySQL/MariaDB |
-| `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Kunci Cloudflare Turnstile (atau isi dari menu Pengaturan) |
-| `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | Notifikasi admin (atau isi dari menu Pengaturan) |
 | `ADMIN_IDLE_MINUTES` | Sesi admin berakhir setelah tidak aktif (menit, bawaan 30) |
 | `TTE_RETENTION_DAYS` | Retensi NIK + lampiran setelah status akhir (hari, bawaan 365) |
 | `SESSION_SECURE_COOKIE` | Set `true` bila sudah HTTPS |
 
-Catatan: kunci Turnstile/Telegram yang diisi dari menu Pengaturan
-disimpan terenkripsi di database dan tidak ditampilkan utuh kembali.
+Catatan: kunci Cloudflare Turnstile (site key + secret key) dan
+token bot + chat ID Telegram **tidak** diatur lewat `.env`. Keduanya
+hanya dikelola admin lewat menu **Pengaturan** dashboard setelah akun
+admin pertama dibuat; nilainya tersimpan di database (secret key dan
+token bot terenkripsi) dan tidak ditampilkan utuh kembali. Halaman
+Pengaturan menampilkan status terisi/belum untuk masing-masing.
 Jangan pernah mengaktifkan `TTE_DEV_BYPASS_TURNSTILE` di produksi
 (variabel itu hanya untuk pengujian lokal dan diabaikan di luar
 lingkungan `local`/`testing`).

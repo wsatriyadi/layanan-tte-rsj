@@ -22,10 +22,6 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-ganti-dengan-kata-sandi-database}
       SESSION_DRIVER: file
       SESSION_LIFETIME: 30
-      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
-      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
-      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
-      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
     volumes:
       # Lampiran privat + surat + log bertahan melewati rebuild container.
       - tte-storage:/var/www/html/storage/app/private

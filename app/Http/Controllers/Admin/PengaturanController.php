@@ -25,6 +25,8 @@ class PengaturanController extends Controller
             'turnstileSecretTerisi' => filled($turnstile->secretKey()),
             'telegramChatId' => $telegram->chatId(),
             'telegramTokenTerisi' => filled($telegram->token()),
+            'turnstileTerkonfigurasi' => $turnstile->terkonfigurasi(),
+            'telegramTerkonfigurasi' => $telegram->terkonfigurasi(),
             'frasaReset' => self::FRASA_RESET,
         ]);
     }
