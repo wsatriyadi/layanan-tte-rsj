@@ -1,0 +1,41 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Layanan TTE: jangan pernah commit rahasia, database, lampiran, surat hasil generate
+/storage/app/private/*
+!/storage/app/private/.gitignore
+*.sqlite
+*.sqlite3
+
+# Aset biner hasil decode dari assets-src/*.b64 (php artisan tte:pasang-aset);
+# repo hanya menyimpan versi teks base64-nya.
+/public/favicon.ico
+/public/images/lambang-kalsel.png
+/public/images/logo-rsj-sambang-lihum.png
+/templates/surat-penerbitan.docx
+/templates/surat-perpanjangan.docx

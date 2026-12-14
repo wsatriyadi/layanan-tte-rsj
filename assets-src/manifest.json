@@ -1,0 +1,30 @@
+{
+  "aset": [
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sumber": "favicon.ico.b64",
+      "tujuan": "public/favicon.ico"
+    },
+    {
+      "sha256": "ea8e7659dbd2382ab212d79937d8a2d271510740bcd50bbd938e5316c29e7816",
+      "sumber": "lambang-kalsel.png.b64",
+      "tujuan": "public/images/lambang-kalsel.png"
+    },
+    {
+      "sha256": "e0cc282ef9226810e0f9b36f52518ad5c1421f10c0fb1d51031f8324dc68cc8a",
+      "sumber": "logo-rsj-sambang-lihum.png.b64",
+      "tujuan": "public/images/logo-rsj-sambang-lihum.png"
+    },
+    {
+      "sha256": "5df8d2a49e53de99f99d7c9f28185b665893aedc3b9347438d49ba8915e84fe1",
+      "sumber": "surat-penerbitan.docx.b64",
+      "tujuan": "templates/surat-penerbitan.docx"
+    },
+    {
+      "sha256": "4daf88de216de132e44a9138c6b9d00cbbe8ff8dce4e05aa90f6a4cf03f2eda9",
+      "sumber": "surat-perpanjangan.docx.b64",
+      "tujuan": "templates/surat-perpanjangan.docx"
+    }
+  ],
+  "keterangan": "Aset biner aplikasi disimpan sebagai teks base64 (*.b64) agar repo hanya berisi berkas teks. Jalankan `php artisan tte:pasang-aset` (otomatis saat composer install/update) untuk men-decode ke lokasi aslinya. sha256 dipakai untuk verifikasi dan idempotensi."
+}

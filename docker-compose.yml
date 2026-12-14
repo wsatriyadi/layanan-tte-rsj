@@ -1,0 +1,72 @@
+# Layanan TTE RSJ Sambang Lihum — deploy cepat dengan Docker.
+# Salin .env.example menjadi .env, isi APP_URL + kata sandi database,
+# lalu: docker compose up -d --build
+services:
+  app:
+    build: .
+    container_name: tte-app
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      APP_NAME: "Layanan TTE RSJ Sambang Lihum"
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY:-}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-tte_rsj}
+      DB_USERNAME: ${DB_USERNAME:-tte_rsj}
+      DB_PASSWORD: ${DB_PASSWORD:-ganti-dengan-kata-sandi-database}
+      SESSION_DRIVER: file
+      SESSION_LIFETIME: 30
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    volumes:
+      # Lampiran privat + surat + log bertahan melewati rebuild container.
+      - tte-storage:/var/www/html/storage/app/private
+    depends_on:
+      - db
+
+  scheduler:
+    build: .
+    container_name: tte-scheduler
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY:-}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-tte_rsj}
+      DB_USERNAME: ${DB_USERNAME:-tte_rsj}
+      DB_PASSWORD: ${DB_PASSWORD:-ganti-dengan-kata-sandi-database}
+      SKIP_MIGRATE: "1"
+    volumes:
+      - tte-storage:/var/www/html/storage/app/private
+    depends_on:
+      - db
+    command: ["php", "artisan", "schedule:work"]
+
+  db:
+    image: mysql:8.4
+    container_name: tte-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-tte_rsj}
+      MYSQL_USER: ${DB_USERNAME:-tte_rsj}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-ganti-dengan-kata-sandi-database}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-ganti-dengan-kata-sandi-root}
+    volumes:
+      - tte-db:/var/lib/mysql
+    # Port database sengaja tidak dibuka ke luar.
+
+volumes:
+  tte-storage:
+  tte-db:

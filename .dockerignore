@@ -1,0 +1,19 @@
+.git
+.env
+vendor
+node_modules
+storage/app/private/*
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+bootstrap/cache/*
+tests
+.phpunit.result.cache
+
+# Aset biner didecode saat composer install dari assets-src/*.b64
+public/favicon.ico
+public/images/lambang-kalsel.png
+public/images/logo-rsj-sambang-lihum.png
+templates/surat-penerbitan.docx
+templates/surat-perpanjangan.docx
